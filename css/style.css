@@ -1,0 +1,280 @@
+/* All Common css Start */
+* {
+  margin: 0;
+  padding: 0;
+  outline: 0;
+  box-sizing: border-box;
+}
+a,
+a:hover {
+  text-decoration: none;
+  display: inline-block;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin: 0;
+  padding: 0;
+}
+ul,
+ol {
+  list-style-type: none;
+}
+/* All Common css End */
+
+/* Body Background */
+body {
+  min-height: 100vh;
+  background-image: linear-gradient(
+    to right top,
+    #051937,
+    #003251,
+    #004d66,
+    #006876,
+    #308481
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Poppins", sans-serif;
+  padding: 40px;
+}
+
+/* Big Box Container */
+.big-box {
+  width: 100%;
+  max-width: 1100px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.3);
+  padding: 40px;
+  backdrop-filter: blur(6px);
+  text-align: center;
+}
+
+.headline {
+  color: #fff;
+  font-size: 26px;
+  margin-bottom: 10px;
+}
+
+.sub {
+  color: #c4c4c4;
+  margin-bottom: 30px;
+}
+
+/* Grid Layout */
+.btn-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+  justify-items: center;
+}
+
+.demo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100px;
+}
+
+/* Button Base */
+button,
+a {
+  min-width: 220px;
+  text-align: center;
+}
+
+/* Glow Button */
+.glow-btn {
+  position: relative;
+  padding: 16px 40px;
+  font-size: 1.1rem;
+  color: #fff;
+  border-radius: 50px;
+  background: linear-gradient(90deg, #7f00ff, #e100ff, #00e0ff);
+  background-size: 300%;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 600;
+  transition: 0.4s ease-in-out;
+  overflow: hidden;
+}
+.glow-btn::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50px;
+  background: linear-gradient(90deg, #7f00ff, #e100ff, #00e0ff, #7f00ff);
+  background-size: 400%;
+  z-index: -1;
+  animation: borderMove 5s linear infinite;
+  filter: blur(6px);
+}
+@keyframes borderMove {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 400% 50%;
+  }
+}
+.glow-btn:hover {
+  transform: scale(1.05);
+  background-position: 100% 0;
+  box-shadow: 0 0 25px rgba(130, 0, 255, 0.7);
+}
+
+/* Premium Animated Button (fixed) */
+
+/* Border Animate Button */
+.border-animate-btn {
+  position: relative;
+  padding: 15px 40px;
+  font-size: 18px;
+  color: white;
+  background: #111;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  z-index: 0;
+  overflow: hidden;
+  min-width: 220px;
+}
+.border-animate-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  padding: 3px;
+  background: linear-gradient(
+    90deg,
+    red,
+    orange,
+    yellow,
+    lime,
+    cyan,
+    blue,
+    magenta,
+    red
+  );
+  background-size: 400%;
+  animation: borderMove 4s linear infinite;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+.border-animate-btn span {
+  position: relative;
+  z-index: 1;
+  background: #111;
+  border-radius: 8px;
+  padding: 12px 35px;
+  display: inline-block;
+}
+
+/* Gemini Buttons (aligned + fixed) */
+.gemini-btn,
+.geminii-btn,
+.ggemini-btn {
+  position: relative;
+  padding: 16px 48px;
+  font-size: 20px;
+  color: white;
+  background: #111;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  overflow: hidden;
+  z-index: 1;
+  transition: 0.3s ease;
+  min-width: 220px;
+}
+
+.gemini-btn::before,
+.geminii-btn::before,
+.ggemini-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  padding: 2px;
+  background: linear-gradient(
+    90deg,
+    #ff0057,
+    #ff6957,
+    #ffcd57,
+    #57ffae,
+    #57d0ff,
+    #b157ff,
+    #ff0057
+  );
+  background-size: 400%;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: geminiBorder 4s linear infinite;
+}
+.gemini-btn span,
+.geminii-btn span,
+.ggemini-btn span {
+  position: relative;
+  z-index: 2;
+  background: #111;
+  border-radius: 8px;
+  display: inline-block;
+  padding: 8px 32px;
+}
+
+@keyframes geminiBorder {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.geminii-btn:hover::before {
+  filter: brightness(1.6);
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+}
+.geminii-btn:hover span {
+  color: #00ffe0;
+  text-shadow: 0 0 8px #00ffe0;
+  transition: 0.3s ease;
+}
+
+.ggemini-btn:hover {
+  transform: translateY(3px);
+  box-shadow: 0 8px 20px rgba(0, 255, 200, 0.3),
+    0 0 20px rgba(0, 255, 255, 0.2);
+}
+.ggemini-btn:hover span {
+  color: #00ffe0;
+  text-shadow: 0 0 10px #00ffe0;
+}
+.ggemini-btn:active {
+  transform: translateY(6px) scale(0.98);
+  box-shadow: 0 3px 8px rgba(0, 255, 200, 0.15);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .btn-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 500px) {
+  .btn-grid {
+    grid-template-columns: 1fr;
+  }
+}
